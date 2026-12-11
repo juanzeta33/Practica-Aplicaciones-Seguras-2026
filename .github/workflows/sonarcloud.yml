@@ -18,7 +18,7 @@ jobs:
       with:
         fetch-depth: 0 # historial completo para un análisis más preciso
     - name: SonarQube Cloud Scan
-      uses: SonarSource/sonarqube-scan-action@v5
+      uses: SonarSource/sonarqube-scan-action@66fb29d37b858338b64688fa9c0cb295baecb8b1
       env:
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         SONAR_HOST_URL: https://sonarcloud.io
