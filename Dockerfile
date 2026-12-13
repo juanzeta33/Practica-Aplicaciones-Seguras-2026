@@ -3,19 +3,23 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Aplicar actualizaciones de seguridad del sistema base
+# Actualizar paquetes vulnerables de Debian
 RUN apt-get update \
-    && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends --only-upgrade \
+       libc6 \
+       libc-bin \
+       openssl \
+       libssl3t64 \
+       libzstd1 \
+    && dpkg-query -W libc6 libc-bin openssl libssl3t64 libzstd1 \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Instalar dependencias Python
 COPY requirements.txt .
 RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt
 
-# Copiar la aplicación
 COPY app/ ./app/
 
-# Ejecutar con usuario sin privilegios
 RUN useradd --system --uid 10001 --create-home app
 USER app
 
