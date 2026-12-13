@@ -3,20 +3,23 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Instalar dependencias
+# Aplicar actualizaciones de seguridad del sistema base
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
+# Instalar dependencias Python
 COPY requirements.txt .
+RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt
 
-RUN pip install  --only-binary=:all: --no-cache-dir -r requirements.txt
+# Copiar la aplicación
+COPY app/ ./app/
 
-# Copiar únicamente el código de la aplicación
-COPY app/main.py .
-
-# Crear usuario sin privilegios de root
-RUN useradd --system --uid 10001 app
-
+# Ejecutar con usuario sin privilegios
+RUN useradd --system --uid 10001 --create-home app
 USER app
 
 EXPOSE 8000
 
-CMD ["python", "app.py"]
+CMD ["python", "app/main.py"]
 
