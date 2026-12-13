@@ -1,4 +1,5 @@
 
+
 name: Pipeline seguro
 
 on:
@@ -28,8 +29,6 @@ jobs:
           SONAR_HOST_URL: https://sonarcloud.io
         with:
           args: >
-            -Dsonar.projectKey=mellys17_Practica-Aplicaciones-Seguras-2026
-            -Dsonar.python.version=3.12
             -Dsonar.qualitygate.wait=true
 
   secretos:
