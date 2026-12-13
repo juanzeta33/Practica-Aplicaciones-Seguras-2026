@@ -8,7 +8,3 @@ def huella_de_ficha_ficticia():
 
 def codigo_de_demostracion():
     return random.randint(100000, 999999)
-
-def prueba_vulnerable(x):
-    resultado = eval(x)
-    return resultado
