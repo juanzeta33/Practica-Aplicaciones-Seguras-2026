@@ -9,7 +9,7 @@ COPY requirements.txt .
 RUN pip install  --only-binary=:all: --no-cache-dir -r requirements.txt
 
 # Copiar únicamente el código de la aplicación
-COPY app.py .
+COPY main.py .
 
 # Crear usuario sin privilegios de root
 RUN useradd --system --uid 10001 app
