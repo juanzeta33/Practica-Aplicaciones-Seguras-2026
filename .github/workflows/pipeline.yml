@@ -1,3 +1,4 @@
+
 name: Pipeline seguro
 
 on:
@@ -16,13 +17,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: SonarSource/sonarqube-scan-action@v5
+      - uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io
         with:
           args: -Dsonar.qualitygate.wait=true
-          secretos:
+
+  secretos:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,3 +43,4 @@ jobs:
           python-version: "3.12"
       - run: pip install pip-audit
       - run: pip-audit -r requirements.txt
+
