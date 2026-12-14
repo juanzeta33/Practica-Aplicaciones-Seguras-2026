@@ -4,14 +4,12 @@ on:
   branches: [main]
  pull_request:
   
-
 permissions:
  contents: read
  
-
 jobs:
  sast:
-    runs-on: ubuntu-latest
+  runs-on: ubuntu-latest
   steps:
     - uses: actions/checkout@v4
       with:
