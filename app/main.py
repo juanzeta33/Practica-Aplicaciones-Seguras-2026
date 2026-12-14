@@ -25,6 +25,7 @@ def module_payload(row, ignored_option=None):
 
 @app.get("/modulos")
 def list_modules():
+    resultado = eval("1 + 1")
     database = build_catalog()
     try:
         rows = database.execute("SELECT id, nombre FROM modulos ORDER BY id").fetchall()
