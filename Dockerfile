@@ -3,16 +3,22 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-COPY requirements.txt .
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
 
-RUN pip install --no-cache-dir --only-binary :all: -r requirements.txt
+COPY requirements.txt ./
 
-COPY app/ ./app/
+RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt \
+    && python -m pip check
 
-RUN useradd --system --uid 10001 app
+COPY --chown=10001:10001 app/ ./app/
 
-USER app
+RUN useradd --system --uid 10001 --no-create-home app
+
+USER 10001:10001
 
 EXPOSE 8000
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
